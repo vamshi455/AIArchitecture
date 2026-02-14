@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Architect Learning Pyramid — 2026 Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #12151c;
+    --surface-2: #1a1e28;
+    --border: #242938;
+    --text: #e4e7ef;
+    --text-dim: #8891a5;
+    --accent-1: #f97316;
+    --accent-2: #3b82f6;
+    --accent-3: #8b5cf6;
+    --accent-4: #10b981;
+    --accent-5: #ec4899;
+    --accent-6: #eab308;
+    --glow-1: rgba(249,115,22,0.15);
+    --glow-2: rgba(59,130,246,0.15);
+    --glow-3: rgba(139,92,246,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .noise-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+  }
+  .hero {
+    position: relative; padding: 60px 40px 40px; text-align: center; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(249,115,22,0.08) 0%, rgba(59,130,246,0.04) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent-1);
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px;
+    opacity: 0; animation: fadeIn 0.6s ease-out 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 52px); font-weight: 900;
+    line-height: 1.15; margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent-1) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    opacity: 0; animation: fadeIn 0.6s ease-out 0.4s forwards;
+  }
+  .hero-sub {
+    font-size: 16px; color: var(--text-dim); max-width: 600px; margin: 0 auto;
+    opacity: 0; animation: fadeIn 0.6s ease-out 0.6s forwards;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 60px; }
+  .level { margin-bottom: 48px; opacity: 0; animation: slideUp 0.6s ease-out forwards; }
+  .level:nth-child(1) { animation-delay: 0.3s; }
+  .level:nth-child(2) { animation-delay: 0.4s; }
+  .level:nth-child(3) { animation-delay: 0.5s; }
+  .level:nth-child(4) { animation-delay: 0.6s; }
+  .level:nth-child(5) { animation-delay: 0.7s; }
+  .level:nth-child(6) { animation-delay: 0.8s; }
+  .level-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .level-number { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--border); min-width: 50px; }
+  .level-1 .level-number { color: rgba(249,115,22,0.3); }
+  .level-2 .level-number { color: rgba(139,92,246,0.3); }
+  .level-3 .level-number { color: rgba(59,130,246,0.3); }
+  .level-4 .level-number { color: rgba(236,72,153,0.3); }
+  .level-5 .level-number { color: rgba(16,185,129,0.3); }
+  .level-6 .level-number { color: rgba(234,179,8,0.3); }
+  .level-title-group { flex: 1; }
+  .level-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 2px; }
+  .level-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text); }
+  .level-timeline { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); background: var(--surface); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .level-body { display: flex; flex-direction: column; gap: 12px; margin-left: 66px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; transition: border-color 0.3s, transform 0.2s; }
+  .skill-card:hover { border-color: rgba(255,255,255,0.08); transform: translateX(4px); }
+  .skill-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .skill-card h3 .icon { font-size: 18px; }
+  .skill-card p { font-size: 13.5px; color: var(--text-dim); line-height: 1.7; margin-bottom: 12px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-dim); background: var(--surface-2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 4px; }
+  .level-1 .tool-tag { border-color: rgba(249,115,22,0.2); color: rgba(249,155,72,0.8); }
+  .level-2 .tool-tag { border-color: rgba(139,92,246,0.2); color: rgba(169,132,255,0.8); }
+  .level-3 .tool-tag { border-color: rgba(59,130,246,0.2); color: rgba(99,160,255,0.8); }
+  .level-4 .tool-tag { border-color: rgba(236,72,153,0.2); color: rgba(255,112,183,0.8); }
+  .level-5 .tool-tag { border-color: rgba(16,185,129,0.2); color: rgba(56,215,159,0.8); }
+  .level-6 .tool-tag { border-color: rgba(234,179,8,0.2); color: rgba(255,209,58,0.8); }
+  .cert-section { margin-top: 48px; padding: 32px 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; opacity: 0; animation: slideUp 0.6s ease-out 1s forwards; }
+  .cert-section h2 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 20px; }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .cert-item { padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+  .cert-item .cert-name { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .cert-item .cert-code { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); margin-bottom: 6px; }
+  .cert-item .cert-note { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+  .cert-item.priority { border-color: rgba(249,115,22,0.3); background: rgba(249,115,22,0.05); }
+  .cert-item.priority .cert-name { color: var(--accent-1); }
+  .leverage-section { margin-top: 40px; padding: 28px 36px; background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(59,130,246,0.06)); border: 1px solid rgba(16,185,129,0.15); border-radius: 16px; animation: slideUp 0.6s ease-out 1.2s both; }
+  .leverage-section h2 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--accent-4); margin-bottom: 12px; }
+  .leverage-section p { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+  .leverage-section ul { list-style: none; margin-top: 12px; }
+  .leverage-section li { padding: 6px 0; font-size: 13.5px; color: var(--text); position: relative; padding-left: 20px; }
+  .leverage-section li::before { content: '\2192'; position: absolute; left: 0; color: var(--accent-4); font-weight: 700; }
+  .footer-note { text-align: center; padding: 40px; font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; opacity: 0.5; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px 30px; }
+    .level-header { flex-wrap: wrap; }
+    .level-timeline { margin-left: 66px; margin-top: -8px; }
+    .level-body { margin-left: 20px; }
+    .cert-grid { grid-template-columns: 1fr; }
+    .cert-section, .leverage-section { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="noise-overlay"></div>
+<header class="hero">
+  <div class="hero-label">Learning Roadmap &mdash; February 2026</div>
+  <h1>AI Architect<br>Learning Pyramid</h1>
+  <p class="hero-sub">A structured path from Data Engineering to Enterprise AI Architecture &mdash; ordered tip (strategic) to base (foundational)</p>
+</header>
+<div class="container">
+  <!-- LEVEL 1 -->
+  <section class="level level-1">
+    <div class="level-header">
+      <div class="level-number">01</div>
+      <div class="level-title-group">
+        <span class="level-tag">Strategic &mdash; The Differentiator</span>
+        <h2 class="level-title">AI Governance, Ethics &amp; Solution Design</h2>
+      </div>
+      <span class="level-timeline">Month 10&ndash;12</span>
+    </div>
+    <div class="level-body">
+      <div class="skill-card">
+        <h3><span class="icon">&#9878;&#65039;</span> AI Governance &amp; Regulatory Compliance</h3>
+        <p>Master the EU AI Act risk classification system, understand NIST AI RMF, and build responsible AI frameworks. This is what separates architects from engineers &mdash; the ability to design systems that are not just technically sound but legally compliant and ethically aligned. Learn to conduct AI impact assessments, build model cards, and implement bias detection pipelines.</p>
+        <div class="tools">
+          <span class="tool-tag">EU AI Act</span>
+          <span class="tool-tag">NIST AI RMF</span>
+          <span class="tool-tag">Azure Responsible AI</span>
+          <span class="tool-tag">Model Cards</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#127959;&#65039;</span> Enterprise AI Solution Architecture</h3>
+        <p>Design end-to-end AI solutions that integrate with existing enterprise systems. Create architecture decision records (ADRs), define non-functional requirements for AI systems (latency, throughput, cost per inference), and design for scale, security, and observability from day one. Learn to present technical trade-offs to C-suite stakeholders.</p>
+        <div class="tools">
+          <span class="tool-tag">Solution Design</span>
+          <span class="tool-tag">ADRs</span>
+          <span class="tool-tag">Cost Modeling</span>
+          <span class="tool-tag">Stakeholder Comms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- LEVEL 2 -->
+  <section class="level level-2">
+    <div class="level-header">
+      <div class="level-number">02</div>
+      <div class="level-title-group">
+        <span class="level-tag">Cutting Edge &mdash; The 2026 Differentiator</span>
+        <h2 class="level-title">Agentic AI &amp; Multi-Agent Orchestration</h2>
+      </div>
+      <span class="level-timeline">Month 7&ndash;9</span>
+    </div>
+    <div class="level-body">
+      <div class="skill-card">
+        <h3><span class="icon">&#129302;</span> Agentic AI Patterns &amp; Protocols</h3>
+        <p>This is the hottest area in enterprise AI right now. Learn the Model Context Protocol (MCP) &mdash; now industry-standard with adoption from OpenAI, Google, Microsoft, and AWS, governed by the Linux Foundation. Understand Agent-to-Agent (A2A) protocol from Google and Agent Communication Protocol (ACP). Design agents that can reason, plan, use tools, and collaborate autonomously.</p>
+        <div class="tools">
+          <span class="tool-tag">MCP</span>
+          <span class="tool-tag">A2A Protocol</span>
+          <span class="tool-tag">ACP</span>
+          <span class="tool-tag">Tool Use</span>
+          <span class="tool-tag">ReAct Pattern</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#128279;</span> Multi-Agent Orchestration Frameworks</h3>
+        <p>Build production-grade multi-agent systems using LangGraph, AutoGen, CrewAI, and Semantic Kernel. Design agent topologies (hierarchical, mesh, pipeline), implement human-in-the-loop checkpoints, manage shared state and memory across agents, and handle failure recovery in distributed agent workflows.</p>
+        <div class="tools">
+          <span class="tool-tag">LangGraph</span>
+          <span class="tool-tag">AutoGen</span>
+          <span class="tool-tag">CrewAI</span>
+          <span class="tool-tag">Semantic Kernel</span>
+          <span class="tool-tag">Copilot Studio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- LEVEL 3 -->
+  <section class="level level-3">
+    <div class="level-header">
+      <div class="level-number">03</div>
+      <div class="level-title-group">
+        <span class="level-tag">Core Competency &mdash; The Engine</span>
+        <h2 class="level-title">LLM Engineering &amp; Advanced RAG</h2>
+      </div>
+      <span class="level-timeline">Month 5&ndash;7</span>
+    </div>
+    <div class="level-body">
+      <div class="skill-card">
+        <h3><span class="icon">&#128208;</span> Advanced RAG Architectures</h3>
+        <p>Go beyond basic RAG. Master advanced retrieval patterns: hybrid search (dense + sparse), multi-hop reasoning, query decomposition, self-reflective RAG, graph-augmented retrieval, and agentic RAG where the retriever itself is an agent. Understand chunking strategies, re-ranking models, and evaluation frameworks (RAGAS, DeepEval) for measuring retrieval quality.</p>
+        <div class="tools">
+          <span class="tool-tag">Azure AI Search</span>
+          <span class="tool-tag">LangChain</span>
+          <span class="tool-tag">LlamaIndex</span>
+          <span class="tool-tag">RAGAS</span>
+          <span class="tool-tag">GraphRAG</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#127919;</span> Fine-Tuning &amp; Prompt Engineering</h3>
+        <p>Learn parameter-efficient fine-tuning (LoRA, QLoRA, PEFT) to adapt foundation models to domain-specific tasks. Master structured output generation, chain-of-thought prompting, and prompt chain design as &ldquo;compiler design&rdquo; &mdash; where you&rsquo;re programming behavior through language. Understand when to fine-tune vs. when RAG is sufficient.</p>
+        <div class="tools">
+          <span class="tool-tag">LoRA / QLoRA</span>
+          <span class="tool-tag">PEFT</span>
+          <span class="tool-tag">Azure AI Foundry</span>
+          <span class="tool-tag">Prompt Flow</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- LEVEL 4 -->
+  <section class="level level-4">
+    <div class="level-header">
+      <div class="level-number">04</div>
+      <div class="level-title-group">
+        <span class="level-tag">Production &mdash; Ship It</span>
+        <h2 class="level-title">ML Engineering, MLOps &amp; Deep Learning</h2>
+      </div>
+      <span class="level-timeline">Month 3&ndash;5</span>
+    </div>
+    <div class="level-body">
+      <div class="skill-card">
+        <h3><span class="icon">&#128260;</span> MLOps &amp; Model Lifecycle</h3>
+        <p>Build CI/CD pipelines for models, version datasets and models, automate retraining triggers, monitor model drift and performance degradation, manage A/B testing of model versions, and operationalize the full train &rarr; evaluate &rarr; deploy &rarr; monitor cycle. This turns prototypes into production systems.</p>
+        <div class="tools">
+          <span class="tool-tag">Azure ML Pipelines</span>
+          <span class="tool-tag">MLflow</span>
+          <span class="tool-tag">Weights &amp; Biases</span>
+          <span class="tool-tag">Docker/K8s</span>
+          <span class="tool-tag">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#129504;</span> Deep Learning &amp; Transformer Architectures</h3>
+        <p>Understand the systems that power everything: transformer architecture (attention mechanisms, positional encoding, tokenization), CNNs for vision, encoder-decoder patterns. You don&rsquo;t need to train foundation models from scratch, but you must evaluate whether an AI&rsquo;s output will scale in production &mdash; memory usage, latency, hardware constraints. Transfer learning for domain adaptation.</p>
+        <div class="tools">
+          <span class="tool-tag">PyTorch</span>
+          <span class="tool-tag">HuggingFace Transformers</span>
+          <span class="tool-tag">ONNX Runtime</span>
+          <span class="tool-tag">TensorRT</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#128452;&#65039;</span> Vector Databases &amp; Embedding Strategies</h3>
+        <p>The data layer for AI is fundamentally different from traditional data engineering. Understand embedding models (OpenAI, Cohere, BGE), vector similarity search (cosine, dot product), indexing algorithms (HNSW, IVF), hybrid retrieval patterns, and how to optimize for latency, accuracy, and cost. This is where your data engineering background becomes a massive advantage.</p>
+        <div class="tools">
+          <span class="tool-tag">Azure AI Search Vectors</span>
+          <span class="tool-tag">pgvector</span>
+          <span class="tool-tag">FAISS</span>
+          <span class="tool-tag">Embedding Models</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- LEVEL 5 -->
+  <section class="level level-5">
+    <div class="level-header">
+      <div class="level-number">05</div>
+      <div class="level-title-group">
+        <span class="level-tag">Infrastructure &mdash; Your Superpower</span>
+        <h2 class="level-title">Cloud AI Platform &amp; Infrastructure</h2>
+      </div>
+      <span class="level-timeline">Month 1&ndash;3</span>
+    </div>
+    <div class="level-body">
+      <div class="skill-card">
+        <h3><span class="icon">&#9729;&#65039;</span> Azure AI Services Ecosystem</h3>
+        <p>Your Azure expertise gives you a head start. Deep-dive into Azure OpenAI Service (model deployment, content filtering, provisioned throughput), Azure AI Foundry (the new unified platform replacing Azure AI Studio), Azure AI Search (vector + semantic + hybrid), and Azure Machine Learning for experiment tracking and model management.</p>
+        <div class="tools">
+          <span class="tool-tag">Azure OpenAI</span>
+          <span class="tool-tag">AI Foundry</span>
+          <span class="tool-tag">AI Search</span>
+          <span class="tool-tag">Azure ML</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#128274;</span> AI Security &amp; Networking</h3>
+        <p>Architect secure AI deployments: Private Endpoints for Azure OpenAI, VNet integration, managed identities, key rotation, prompt injection defense, data exfiltration prevention, and content safety filters. Understand the shared responsibility model for AI services and how to implement defense-in-depth for LLM-powered applications.</p>
+        <div class="tools">
+          <span class="tool-tag">Private Endpoints</span>
+          <span class="tool-tag">Managed Identity</span>
+          <span class="tool-tag">Content Safety</span>
+          <span class="tool-tag">RBAC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- LEVEL 6 -->
+  <section class="level level-6">
+    <div class="level-header">
+      <div class="level-number">06</div>
+      <div class="level-title-group">
+        <span class="level-tag">Foundation &mdash; The Bedrock</span>
+        <h2 class="level-title">Python, Math &amp; Software Architecture</h2>
+      </div>
+      <span class="level-timeline">Month 1&ndash;2</span>
+    </div>
+    <div class="level-body">
+      <div class="skill-card">
+        <h3><span class="icon">&#128013;</span> Python for ML &amp; Data Science</h3>
+        <p>Strengthen Python beyond data engineering scripts: async programming for agent orchestration, type hints for production code, decorators and generators for efficient data processing, and profiling for performance optimization. Key libraries: NumPy, Pandas, scikit-learn for classical ML, and FastAPI/Pydantic for serving models as APIs.</p>
+        <div class="tools">
+          <span class="tool-tag">Python 3.12+</span>
+          <span class="tool-tag">FastAPI</span>
+          <span class="tool-tag">Pydantic</span>
+          <span class="tool-tag">asyncio</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#128202;</span> Math Refresher for AI</h3>
+        <p>You don&rsquo;t need a PhD, but you need fluency in: linear algebra (vectors, matrices, eigenvalues &mdash; the language of embeddings), probability and statistics (Bayesian reasoning, distributions &mdash; the language of model uncertainty), calculus basics (gradients, optimization &mdash; how models learn), and information theory (entropy, KL divergence &mdash; how we measure model quality).</p>
+        <div class="tools">
+          <span class="tool-tag">Linear Algebra</span>
+          <span class="tool-tag">Probability</span>
+          <span class="tool-tag">Calculus</span>
+          <span class="tool-tag">Information Theory</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#127963;&#65039;</span> Software Architecture Patterns</h3>
+        <p>Enterprise AI doesn&rsquo;t live in isolation &mdash; it plugs into existing systems. Master microservices patterns, event-driven architecture (critical for real-time AI), API gateway design, CQRS for read-heavy AI workloads, and the strangler fig pattern for incrementally replacing legacy systems with AI-powered alternatives.</p>
+        <div class="tools">
+          <span class="tool-tag">API Design</span>
+          <span class="tool-tag">Event-Driven</span>
+          <span class="tool-tag">Microservices</span>
+          <span class="tool-tag">System Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CERTIFICATION PATH -->
+  <section class="cert-section">
+    <h2>&#127891; Recommended Certification Path (Azure-Focused)</h2>
+    <div class="cert-grid">
+      <div class="cert-item priority">
+        <div class="cert-name">Azure AI Engineer Associate</div>
+        <div class="cert-code">AI-102 &mdash; Priority #1</div>
+        <div class="cert-note">Core Azure AI services, RAG, generative AI solutions. Your direct bridge from data eng to AI.</div>
+      </div>
+      <div class="cert-item priority">
+        <div class="cert-name">Agentic AI Business Solutions Architect</div>
+        <div class="cert-code">AB-100 &mdash; NEW 2026</div>
+        <div class="cert-note">Microsoft&rsquo;s new cert for multi-agent orchestration with Copilot Studio, Azure AI, Dynamics 365.</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">NVIDIA GenAI LLM Associate</div>
+        <div class="cert-code">GAI-101</div>
+        <div class="cert-note">LLM training, fine-tuning, deployment with NeMo and TensorRT-LLM. Gold standard for deep learning validation.</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Azure Solutions Architect Expert</div>
+        <div class="cert-code">AZ-305</div>
+        <div class="cert-note">If not already held &mdash; validates holistic Azure architecture skills that complement AI specialization.</div>
+      </div>
+    </div>
+  </section>
+  <!-- LEVERAGE SECTION -->
+  <section class="leverage-section">
+    <h2>What You Already Bring to the Table</h2>
+    <p>Your data engineering background isn&rsquo;t a detour &mdash; it&rsquo;s an accelerator.</p>
+    <ul>
+      <li><strong>Data pipelines</strong> &rarr; ML pipelines (same patterns, different payload)</li>
+      <li><strong>SQL &amp; data modeling</strong> &rarr; Feature engineering &amp; vector schema design</li>
+      <li><strong>Azure infrastructure</strong> &rarr; AI service deployment &amp; networking</li>
+      <li><strong>ETL/ELT mindset</strong> &rarr; RAG data ingestion &amp; chunking pipelines</li>
+      <li><strong>Data quality frameworks</strong> &rarr; Model evaluation &amp; monitoring</li>
+      <li><strong>LangGraph &amp; RAG experience</strong> &rarr; Already at Level 2&ndash;3 for agentic patterns</li>
+    </ul>
+  </section>
+</div>
+<footer class="footer-note">
+  AI Architect Learning Pyramid &mdash; Built February 2026 &mdash; Data Eng &rarr; AI Architect Transition Path
+</footer>
+</body>
+</html>
